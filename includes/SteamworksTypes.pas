@@ -1,4 +1,4 @@
-﻿//----------------------------------------------------
+//----------------------------------------------------
 // © 2015 Andrey Volia
 // 
 // License: MIT
@@ -336,16 +336,21 @@ Type
     k_EAppType_TVSeries = $400, // A TV or other video series which will have episodes and perhaps seasons
     k_EAppType_Video = $800, // A video component of either a Film or TVSeries (may be the feature, an episode, preview, making-of, etc)
     k_EAppType_Plugin = $000, // Plug-in types for other Apps
-    k_EAppType_Music = $2000, // Music files
+    k_EAppType_Music = $2000 // Music files
 
-    k_EAppType_Shortcut = $40000000, // just a shortcut, client side only
-    k_EAppType_DepotOnly = $80000000 // placeholder since depots and apps share the same namespace
+    // (large flag values moved to consts below)
     );
+
+const
+  // Large flag values moved out of the enum to avoid range/constant issues on some compilers
+  k_EAppType_Shortcut_Flag = $40000000;
+  k_EAppType_DepotOnly_Flag = $80000000;
 
   // -----------------------------------------------------------------------------
   // types of user game stats fields
   // WARNING: DO NOT RENUMBER EXISTING VALUES - STORED IN DATABASE
   // -----------------------------------------------------------------------------
+Type
   TSteamUserStatType = (k_ESteamUserStatTypeINVALID = 0, k_ESteamUserStatTypeINT = 1, k_ESteamUserStatTypeFLOAT = 2,
     // Read as FLOAT, set with count / session length
     k_ESteamUserStatTypeAVGRATE = 3, k_ESteamUserStatTypeACHIEVEMENTS = 4, k_ESteamUserStatTypeGROUPACHIEVEMENTS = 5,
